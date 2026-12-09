@@ -1274,6 +1274,350 @@
     opacity: 1;
     transform: translate(-50%, 0);
   }
+
+  /* =========================
+     10. Print / PDF Preview Overlay & @media print
+     ========================= */
+  #printOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: #E2E8F0;
+    color: #0F172A;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #printOverlay.open {
+    display: flex;
+  }
+
+  .print-toolbar {
+    background: #0F172A;
+    color: #F8FAFC;
+    padding: calc(10px + var(--safe-t)) 14px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    flex-shrink: 0;
+  }
+
+  .print-tb-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .print-tb-btn {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .print-tb-primary {
+    background: #2563EB;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .print-opts {
+    background: #1E293B;
+    color: #E2E8F0;
+    padding: 8px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .print-opts label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .print-scroll {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 12px 40px;
+  }
+
+  .print-sheet {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    color: #0F172A;
+    padding: 24px 22px;
+    border-radius: 10px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.14);
+  }
+
+  .sg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .sg-chips:empty { display: none; }
+  .sg-cap { width: 100%; font-size: 11px; font-weight: 700; color: var(--ink-3); }
+  .sg-chip {
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink-2);
+  }
+  .sg-chip.active { border-color: var(--accent); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .sg-total { font-size: 12px; font-weight: 700; color: var(--ink-2); text-align: right; margin: -4px 0 12px; min-height: 0; }
+  .sg-total:empty { display: none; }
+  .sg-autobadge {
+    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 11px; margin: 2px 0 12px; border-radius: var(--r-sm);
+    background: var(--accent-soft); color: var(--accent-ink);
+    font-size: 12px; font-weight: 700; line-height: 1.35;
+  }
+  .sg-autobadge.show { display: flex; }
+  .sg-autobadge button {
+    flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 3px 9px;
+    border-radius: 999px; background: var(--surface); color: var(--accent-ink);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+
+  .t-edit {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
+  .qe-head { margin-bottom: 10px; }
+  .qe-title { font-size: 16px; font-weight: 800; }
+  .qe-sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .qe-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; margin-bottom: 12px; }
+  .qe-chip {
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    padding: 6px 4px; border-radius: var(--r-sm);
+    border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink);
+  }
+  .qe-chip.active { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .qe-chip-k { font-size: 10px; font-weight: 700; color: var(--ink-3); }
+  .qe-chip-d { font-size: 12px; font-weight: 800; }
+  .qe-row { display: flex; gap: 6px; align-items: center; }
+  .qe-row input { flex: 1; min-width: 0; }
+  .qe-row .res-pill { padding: 10px 12px; white-space: nowrap; }
+  .qe-hint { font-size: 11px; color: var(--ink-3); text-align: center; margin-top: 10px; }
+
+  .ps-header {
+    border-bottom: 3px solid #1E3A8A;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .ps-title { font-size: 20px; font-weight: 800; margin: 0; color: #0F172A; }
+  .ps-meta { font-size: 11px; color: #475569; }
+
+  .ps-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .ps-kpi { border: 1px solid #94A3B8; border-radius: 6px; padding: 6px 9px; background: #fff; }
+  .ps-kpi-lbl { font-size: 10.5px; color: #475569; font-weight: 700; }
+  .ps-kpi-val { font-size: 15px; font-weight: 800; color: #0F172A; margin-top: 1px; }
+
+  .ps-legend {
+    border: 1px dashed #94A3B8;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-bottom: 6px;
+    font-size: 10.5px;
+    line-height: 1.7;
+    color: #334155;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    column-gap: 14px;
+  }
+  .ps-legend b { color: #0F172A; }
+
+  .ps-sec-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    background: #1E3A8A;
+    padding: 5px 10px;
+    margin: 18px 0 8px;
+    border-radius: 4px;
+    break-after: avoid;
+  }
+
+  /* 種別バッジ（色が出ない白黒印刷でも文字と枠で区別できる） */
+  .ps-badge {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.6;
+    border: 1.5px solid #475569;
+    color: #1E293B;
+    background: #fff;
+    white-space: nowrap;
+  }
+  .ps-badge.k-app  { border-color: #2563EB; color: #1D4ED8; background: #EFF6FF; }
+  .ps-badge.k-exam { border-color: #DC2626; color: #fff;     background: #DC2626; }
+  .ps-badge.k-res  { border-color: #16A34A; color: #166534; background: #F0FDF4; }
+  .ps-badge.k-proc { border-color: #D97706; color: #92400E; background: #FFFBEB; }
+  .ps-badge.k-ippan { border-color: #BE123C; color: #BE123C; background: #FFF1F2; }
+  .ps-badge.k-kyote { border-color: #1D4ED8; color: #1D4ED8; background: #EFF6FF; }
+  .ps-badge.clash  { border-color: #B91C1C; color: #fff; background: #B91C1C; margin-left: 4px; }
+
+  /* 日程表 */
+  table.ps-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .ps-tbl th, .ps-tbl td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #CBD5E1;
+    text-align: left;
+    vertical-align: middle;
+    color: #0F172A;
+  }
+  .ps-tbl thead th { background: #F1F5F9; font-weight: 700; color: #334155; white-space: nowrap; border-bottom: 2px solid #94A3B8; }
+  .ps-tbl thead { display: table-header-group; }
+  .ps-tbl tr { break-inside: avoid; }
+  .ps-tbl td.ps-chk { width: 26px; text-align: center; font-size: 14px; }
+  .ps-tbl td.ps-date { white-space: nowrap; font-weight: 800; width: 1%; }
+  .ps-tbl td.ps-kind { width: 1%; white-space: nowrap; }
+  .ps-tbl tr.ps-month td {
+    background: #E2E8F0;
+    font-weight: 800;
+    font-size: 12px;
+    color: #0F172A;
+    padding: 4px 8px;
+    border-bottom: 1px solid #94A3B8;
+    break-after: avoid;
+  }
+  .ps-sub { color: #64748B; font-size: 10.5px; }
+
+  /* 大学別カード */
+  .ps-uni {
+    border: 1.5px solid #94A3B8;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .ps-uni-hd {
+    background: #F1F5F9;
+    padding: 7px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    border-bottom: 1.5px solid #94A3B8;
+    break-after: avoid;
+  }
+  .ps-uni-name { font-size: 14px; font-weight: 800; color: #0F172A; }
+  .ps-uni-dept { font-size: 11px; color: #475569; margin-left: 4px; }
+  .ps-slot { padding: 7px 10px; border-bottom: 1px solid #CBD5E1; break-inside: avoid; }
+  .ps-slot:last-child { border-bottom: none; }
+  .ps-slot-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 5px; }
+  .ps-slot-name { font-size: 12.5px; font-weight: 800; }
+  .ps-slot-fee { margin-left: auto; font-size: 11px; font-weight: 700; color: #0F172A; }
+  .ps-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .ps-step { border: 1px solid #CBD5E1; border-radius: 5px; padding: 3px 7px; }
+  .ps-step-lbl { font-size: 9.5px; font-weight: 800; color: #64748B; }
+  .ps-step-val { font-size: 11.5px; font-weight: 700; color: #0F172A; margin-top: 1px; }
+  .ps-step.exam { border-color: #DC2626; }
+  .ps-step.exam .ps-step-lbl { color: #B91C1C; }
+  .ps-note { font-size: 10.5px; color: #475569; margin-top: 4px; }
+
+  /* 費用 */
+  .ps-cost { border: 1.5px solid #94A3B8; border-radius: 8px; overflow: hidden; }
+  .ps-cost td.amt { text-align: right; font-weight: 700; white-space: nowrap; }
+  .ps-cost tr.total td { background: #EFF6FF; font-weight: 800; font-size: 13px; border-top: 2px solid #1E3A8A; border-bottom: none; }
+  .ps-foot-note { font-size: 10px; color: #64748B; line-height: 1.5; margin-top: 8px; }
+  .ps-foot-fixed { display: none; }
+
+  @media (max-width: 560px) {
+    .ps-steps { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 12mm 12mm 16mm;
+  }
+
+  @media print {
+    html, body {
+      background: #FFFFFF !important;
+      color: #0F172A !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+    }
+    header.app-hd,
+    main.app-main,
+    nav.tabbar,
+    #backdrop,
+    #sheet,
+    #toast,
+    .print-toolbar,
+    .print-opts {
+      display: none !important;
+    }
+    #printOverlay {
+      display: block !important;
+      position: static !important;
+      background: #FFFFFF !important;
+      overflow: visible !important;
+      height: auto !important;
+    }
+    .print-scroll {
+      overflow: visible !important;
+      padding: 0 !important;
+      height: auto !important;
+    }
+    .print-sheet {
+      max-width: 100% !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      font-size: 10pt;
+    }
+    .print-sheet, .print-sheet * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .ps-foot-fixed {
+      display: block;
+      position: fixed;
+      bottom: -11mm;
+      left: 0;
+      right: 0;
+      font-size: 9px;
+      color: #64748B;
+      text-align: center;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -1292,6 +1636,13 @@
         <span class="sync-dot"></span>
         <span id="syncText">保存済み</span>
       </div>
+      <button class="icon-btn" id="btnPrintTop" aria-label="PDF化・印刷" title="PDF化・印刷">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+      </button>
       <button class="icon-btn" id="btnMenu" aria-label="メニューを開く">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
           <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -1364,6 +1715,33 @@
     </div>
   </div>
   <div class="sh-body" id="shBody"></div>
+</div>
+
+
+<!-- Print / PDF Preview Overlay -->
+<div id="printOverlay" aria-hidden="true">
+  <div class="print-toolbar">
+    <div class="print-tb-left">
+      <button class="print-tb-btn" id="btnPrintClose">← 戻る</button>
+      <strong style="font-size:14px;">印刷・PDFプレビュー</strong>
+    </div>
+    <button class="print-tb-primary" id="btnPrintExec">🖨 PDF保存 / 印刷する</button>
+  </div>
+  <div class="print-opts">
+    <label>
+      対象：
+      <select id="printScopeSel" style="background:#334155;color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:12px;">
+        <option value="selected">出願予定（選択中）のみ</option>
+        <option value="all">登録されている全方式</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="chkPrintUnis" checked> 大学別まとめ</label>
+    <label><input type="checkbox" id="chkPrintTimeline" checked> 日程タイムライン</label>
+    <label><input type="checkbox" id="chkPrintCosts" checked> 費用まとめ</label>
+  </div>
+  <div class="print-scroll">
+    <div class="print-sheet" id="printSheetArea"></div>
+  </div>
 </div>
 
 <input type="file" id="importFile" accept=".json,application/json" style="display:none">
@@ -1568,7 +1946,9 @@
     schoolSearch: '',
     schoolView: 'card',
     costSubTab: 'selected',
-    collapsedSec: {}
+    collapsedSec: {},
+    kyoteMain: { date: '2027-01-16', endDate: '2027-01-17' },
+    feeOverrides: {}
   });
 
   let state = defaultState();
@@ -1614,7 +1994,9 @@
       records: state.records,
       doneMap: state.doneMap,
       resultMap: state.resultMap,
-      targetUni: state.targetUni
+      targetUni: state.targetUni,
+      kyoteMain: state.kyoteMain,
+      feeOverrides: state.feeOverrides
     }));
     if (undoStack.length > 30) undoStack.shift();
     redoStack = [];
@@ -1626,7 +2008,9 @@
       records: state.records,
       doneMap: state.doneMap,
       resultMap: state.resultMap,
-      targetUni: state.targetUni
+      targetUni: state.targetUni,
+      kyoteMain: state.kyoteMain,
+      feeOverrides: state.feeOverrides
     }));
     const prev = JSON.parse(undoStack.pop());
     Object.assign(state, prev);
@@ -1642,7 +2026,9 @@
       records: state.records,
       doneMap: state.doneMap,
       resultMap: state.resultMap,
-      targetUni: state.targetUni
+      targetUni: state.targetUni,
+      kyoteMain: state.kyoteMain,
+      feeOverrides: state.feeOverrides
     }));
     const next = JSON.parse(redoStack.pop());
     Object.assign(state, next);
@@ -1732,8 +2118,8 @@
         recId: 'kyote-main',
         kind: 'exam',
         kindLabel: '共通テスト本番',
-        date: '2027-01-16',
-        endDate: '2027-01-17',
+        date: state.kyoteMain.date,
+        endDate: state.kyoteMain.endDate,
         uni: '大学入学共通テスト',
         dept: '1日目・2日目（自己採点含む）',
         label: '本番試験',
@@ -1875,7 +2261,7 @@
     }
 
     // Countdown calculations
-    const kyoteDays = diffDays(today, '2027-01-16');
+    const kyoteDays = diffDays(today, state.kyoteMain.date);
     const firstIppan = state.records
       .filter(r => r.selected && r.cat === '一般' && r.examDate)
       .sort((a, b) => a.examDate.localeCompare(b.examDate))[0];
@@ -2028,6 +2414,7 @@
             <span class="kind-tag ${ev.kind}">${esc(ev.kindLabel)}</span>
             <span class="t-date num">${formatJaShort(ev.date)}${ev.endDate ? ` 〜 ${formatJaShort(ev.endDate)}` : ''}</span>
             <span class="t-rel num ${relCls}">${relText}</span>
+            <button type="button" class="t-edit" data-quick-edit="${esc(ev.taskId)}">✏️ 編集</button>
           </div>
           <div class="t-title">${esc(ev.uni)} — ${esc(ev.label)}</div>
           <div class="t-sub">${esc(ev.dept)}${ev.startDate ? `（出願開始 ${formatJaShort(ev.startDate)}）` : ''}</div>
@@ -2123,13 +2510,16 @@
       <div class="card">
         <div class="card-title">
           <span>${formatJaShort(state.calSelectedDay)} のスケジュール（${selDayEvs.length}件）</span>
-          ${selDayEvs.length ? `<button class="res-pill" data-open-day="${state.calSelectedDay}">詳細・操作</button>` : ''}
+          <span style="display:flex;gap:6px;">
+            <button class="res-pill" data-cal-add="${state.calSelectedDay}">＋ 試験を追加</button>
+            ${selDayEvs.length ? `<button class="res-pill" data-open-day="${state.calSelectedDay}">詳細・操作</button>` : ''}
+          </span>
         </div>
         ${selDayEvs.length ? `
           <div class="task-list" style="margin-bottom:0;">
             ${selDayEvs.map(ev => renderTaskCard(ev, today)).join('')}
           </div>
-        ` : `<div style="font-size:13px;color:var(--ink-3);padding:12px 0;text-align:center;">この日の予定はありません</div>`}
+        ` : `<div style="font-size:13px;color:var(--ink-3);padding:12px 0;text-align:center;">この日の予定はありません（「＋ 試験を追加」でこの日に追加できます）</div>`}
       </div>
     `;
 
@@ -2280,6 +2670,7 @@
           </div>
         ` : ''}
         <button class="primary-btn" id="btnAddSchool">＋ 学校を追加</button>
+        <button class="res-pill" id="btnPrintSchool" style="padding:8px 12px;font-weight:700;">🖨 PDF・印刷</button>
       </div>
       <div style="margin-bottom:12px;">
         <input type="search" class="search-inp" id="schoolSearchInp" style="width:100%;" placeholder="大学名・学部・方式名で検索..." value="${esc(state.schoolSearch)}">
@@ -2296,7 +2687,7 @@
     const selectedRecs = state.records.filter(r => r.selected);
     const totalExamFee = selectedRecs.reduce((sum, r) => sum + Number(r.fee || 0), 0);
 
-    const targetFeeObj = FEE_DATA.find(f => f.uni === state.targetUni) || FEE_DATA[0];
+    const targetFeeObj = allFees().find(f => f.uni === state.targetUni) || allFees()[0];
     const grandTotal = totalExamFee + targetFeeObj.firstYearTotal;
 
     const pExam = grandTotal ? ((totalExamFee / grandTotal) * 100).toFixed(1) : 0;
@@ -2328,7 +2719,7 @@
       subHtml = `
         <div class="card">
           <div class="card-title"><span>初年度納入金 比較一覧（入学金＋授業料・施設費等）</span></div>
-          ${FEE_DATA.map(f => `
+          ${allFees().map(f => `
             <div class="fee-row">
               <div>
                 <strong>${esc(f.uni)}</strong>
@@ -2344,7 +2735,7 @@
       subHtml = `
         <div class="card">
           <div class="card-title"><span>大学別 入学検定料・割引制度</span></div>
-          ${FEE_DATA.map(f => `
+          ${allFees().map(f => `
             <div class="fee-row" style="flex-direction:column;gap:4px;">
               <strong>${esc(f.uni)}</strong>
               <div style="font-size:13px;color:var(--ink-2);">${esc(f.examFee)}</div>
@@ -2356,7 +2747,7 @@
       subHtml = `
         <div class="card">
           <div class="card-title"><span>手続期限・延納制度・公式出典</span></div>
-          ${FEE_DATA.map(f => `
+          ${allFees().map(f => `
             <div class="fee-row" style="flex-direction:column;gap:4px;">
               <strong>${esc(f.uni)}</strong>
               <div style="font-size:12px;color:var(--ink-2);">・手続期限：${esc(f.deadline)}</div>
@@ -2389,7 +2780,7 @@
         </div>
         <label style="font-size:12px;color:var(--ink-3);font-weight:700;">進学先モデル大学を選択：</label>
         <select class="sim-select" id="simUniSelect">
-          ${FEE_DATA.map(f => `<option value="${esc(f.uni)}" ${f.uni === targetFeeObj.uni ? 'selected' : ''}>${esc(f.uni)}（初年度 ¥${f.firstYearTotal.toLocaleString()}）</option>`).join('')}
+          ${allFees().map(f => `<option value="${esc(f.uni)}" ${f.uni === targetFeeObj.uni ? 'selected' : ''}>${esc(f.uni)}（初年度 ¥${f.firstYearTotal.toLocaleString()}）</option>`).join('')}
         </select>
 
         <div class="sim-bar" title="費用の内訳比率">
@@ -2480,6 +2871,13 @@
       </div>
 
       <div class="menu-group">
+        <div role="button" tabindex="0" class="row" data-act="open-print">
+          <div>
+            <span class="row-title">大学まとめをPDF化・印刷</span>
+            <span class="row-desc">志望校・日程・費用をA4用紙1〜2枚に整理して印刷/PDF保存します</span>
+          </div>
+          <span>🖨</span>
+        </div>
         <div role="button" tabindex="0" class="row" data-act="export-ics">
           <div>
             <span class="row-title">カレンダーに取り込むファイルを保存</span>
@@ -2531,11 +2929,803 @@
     openSheet(`${formatJaShort(ymd)} の詳細`, html, { type: 'day', ymd });
   }
 
-  function openRecordFormSheet(recId) {
+  /* =========================================================
+     QUICK EDIT (カレンダー／タスクからその場で編集)
+     ========================================================= */
+  /* =========================================================
+     SUGGEST / AUTO-FILL (入試方式フォーム)
+     ========================================================= */
+  const UNI_CATALOG = [
+    { uni: '明治大学', yomi: 'めいじ めいだい march', type: 'private', adm: 200000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '理工学部', sys: '理', tuition: 1686000 },
+      { name: '総合数理学部', sys: '理', tuition: 1686000 },
+      { name: '農学部', sys: '農', tuition: 1550000 },
+      { name: '政治経済学部', sys: '文', tuition: 1189000 },
+      { name: '法学部', sys: '文', tuition: 1187300 },
+      { name: '商学部', sys: '文', tuition: 1189000 },
+      { name: '文学部', sys: '文', tuition: 1189000 },
+      { name: '経営学部', sys: '文', tuition: 1189000 },
+      { name: '情報コミュニケーション学部', sys: '文', tuition: 1189000 },
+      { name: '国際日本学部', sys: '文', tuition: 1280000 }
+    ]},
+    { uni: '青山学院大学', yomi: 'あおやまがくいん あおがく march', type: 'private', adm: 80000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '理工学部', sys: '理', tuition: 1770000 },
+      { name: '社会情報学部', sys: '情', tuition: 1350000 },
+      { name: '経済学部', sys: '文', tuition: 1275000 },
+      { name: '法学部', sys: '文', tuition: 1275000 },
+      { name: '文学部', sys: '文', tuition: 1275000 },
+      { name: '経営学部', sys: '文', tuition: 1275000 },
+      { name: '国際政治経済学部', sys: '文', tuition: 1275000 }
+    ]},
+    { uni: '立教大学', yomi: 'りっきょう march', type: 'private', adm: 200000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '理学部', sys: '理', tuition: 1611500 },
+      { name: '経済学部', sys: '文', tuition: 1174500 },
+      { name: '文学部', sys: '文', tuition: 1181500 },
+      { name: '法学部', sys: '文', tuition: 1174500 },
+      { name: '経営学部', sys: '文', tuition: 1174500 },
+      { name: '社会学部', sys: '文', tuition: 1189500 },
+      { name: '異文化コミュニケーション学部', sys: '文', tuition: 1250000 }
+    ]},
+    { uni: '中央大学', yomi: 'ちゅうおう ちゅうだい march', type: 'private', adm: 240000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '基幹理工学部', sys: '理', tuition: 1687800 },
+      { name: '社会理工学部', sys: '理', tuition: 1687800 },
+      { name: '先進理工学部', sys: '理', tuition: 1687800 },
+      { name: '国際情報学部', sys: '情', tuition: 1365300 },
+      { name: '総合政策学部', sys: '文', tuition: 1414000 },
+      { name: '法学部', sys: '文', tuition: 1173700 },
+      { name: '経済学部', sys: '文', tuition: 1135700 },
+      { name: '商学部', sys: '文', tuition: 1117000 },
+      { name: '文学部', sys: '文', tuition: 1099100 }
+    ]},
+    { uni: '法政大学', yomi: 'ほうせい march', type: 'private', adm: 240000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '理工学部', sys: '理', tuition: 1560000 },
+      { name: '情報科学部', sys: '情', tuition: 1560000 },
+      { name: 'デザイン工学部', sys: '理', tuition: 1560000 },
+      { name: '生命科学部', sys: '農', tuition: 1560000 },
+      { name: '法学部', sys: '文', tuition: 1110000 },
+      { name: '経済学部', sys: '文', tuition: 1110000 },
+      { name: '経営学部', sys: '文', tuition: 1110000 },
+      { name: '文学部', sys: '文', tuition: 1110000 },
+      { name: '社会学部', sys: '文', tuition: 1110000 }
+    ]},
+    { uni: '学習院大学', yomi: 'がくしゅういん gmarch', type: 'private', adm: 200000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '理学部', sys: '理', tuition: 1733800 },
+      { name: '経済学部', sys: '文', tuition: 1161800 },
+      { name: '法学部', sys: '文', tuition: 1164300 },
+      { name: '文学部', sys: '文', tuition: 1165000 },
+      { name: '国際社会科学部', sys: '文', tuition: 1165000 }
+    ]},
+    { uni: '早稲田大学', yomi: 'わせだ そうけい', type: 'private', adm: 200000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '基幹理工学部', sys: '理', tuition: 1667000 },
+      { name: '創造理工学部', sys: '理', tuition: 1667000 },
+      { name: '先進理工学部', sys: '理', tuition: 1687000 },
+      { name: '政治経済学部', sys: '文', tuition: 1150000 },
+      { name: '法学部', sys: '文', tuition: 1090000 },
+      { name: '商学部', sys: '文', tuition: 1100000 },
+      { name: '文学部', sys: '文', tuition: 1130000 },
+      { name: '文化構想学部', sys: '文', tuition: 1130000 },
+      { name: '教育学部', sys: '文', tuition: 1100000 },
+      { name: '社会科学部', sys: '文', tuition: 1090000 },
+      { name: '人間科学部', sys: '情', tuition: 1450000 }
+    ]},
+    { uni: '慶應義塾大学', yomi: 'けいおう けいおうぎじゅく そうけい', type: 'private', adm: 200000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '理工学部', sys: '理', tuition: 1893350 },
+      { name: '経済学部', sys: '文', tuition: 1210000 },
+      { name: '法学部', sys: '文', tuition: 1210000 },
+      { name: '商学部', sys: '文', tuition: 1210000 },
+      { name: '文学部', sys: '文', tuition: 1210000 },
+      { name: '総合政策学部', sys: '情', tuition: 1450000 },
+      { name: '環境情報学部', sys: '情', tuition: 1450000 },
+      { name: '薬学部', sys: '薬', tuition: 2050000 },
+      { name: '医学部', sys: '医', tuition: 3600000 }
+    ]},
+    { uni: '上智大学', yomi: 'じょうち そふぃあ', type: 'private', adm: 200000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '理工学部', sys: '理', tuition: 1752650 },
+      { name: '文学部', sys: '文', tuition: 1190000 },
+      { name: '法学部', sys: '文', tuition: 1190000 },
+      { name: '経済学部', sys: '文', tuition: 1190000 },
+      { name: '外国語学部', sys: '文', tuition: 1190000 },
+      { name: '総合グローバル学部', sys: '文', tuition: 1190000 }
+    ]},
+    { uni: '東京理科大学', yomi: 'とうきょうりか りかだい', type: 'private', adm: 300000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '工学部', sys: '理', tuition: 1564740 },
+      { name: '創域理工学部', sys: '理', tuition: 1564740 },
+      { name: '先進工学部', sys: '理', tuition: 1564740 },
+      { name: '理学部第一部', sys: '理', tuition: 1500000 },
+      { name: '経営学部', sys: '文', tuition: 1150000 },
+      { name: '薬学部', sys: '薬', tuition: 2050000 }
+    ]},
+    { uni: '東洋大学', yomi: 'とうよう にっとうこません', type: 'private', adm: 250000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '理工学部', sys: '理', tuition: 1460000 },
+      { name: '総合情報学部', sys: '情', tuition: 1420000 },
+      { name: '情報連携学部', sys: '情', tuition: 1440000 },
+      { name: '経済学部', sys: '文', tuition: 1080000 },
+      { name: '法学部', sys: '文', tuition: 1080000 },
+      { name: '文学部', sys: '文', tuition: 1080000 },
+      { name: '経営学部', sys: '文', tuition: 1080000 }
+    ]},
+    { uni: '駒澤大学', yomi: 'こまざわ こまだい にっとうこません', type: 'private', adm: 180000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '経済学部', sys: '文', tuition: 1117000 },
+      { name: '法学部', sys: '文', tuition: 1117000 },
+      { name: '文学部', sys: '文', tuition: 1117000 },
+      { name: '経営学部', sys: '文', tuition: 1117000 },
+      { name: 'グローバル・メディア・スタディーズ学部', sys: '文', tuition: 1167000 },
+      { name: '医療健康科学部', sys: '医', tuition: 1500000 }
+    ]},
+    { uni: '専修大学', yomi: 'せんしゅう せんだい にっとうこません', type: 'private', adm: 200000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: 'ネットワーク情報学部', sys: '情', tuition: 1350000 },
+      { name: '経済学部', sys: '文', tuition: 1090000 },
+      { name: '法学部', sys: '文', tuition: 1090000 },
+      { name: '経営学部', sys: '文', tuition: 1090000 },
+      { name: '商学部', sys: '文', tuition: 1090000 },
+      { name: '文学部', sys: '文', tuition: 1090000 }
+    ]},
+    { uni: '日本大学', yomi: 'にほん にちだい にっとうこません', type: 'private', adm: 260000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '理工学部 応用情報工学科', sys: '理', tuition: 1460000 },
+      { name: '生産工学部', sys: '理', tuition: 1440000 },
+      { name: '法学部', sys: '文', tuition: 1100000 },
+      { name: '経済学部', sys: '文', tuition: 1100000 },
+      { name: '商学部', sys: '文', tuition: 1100000 },
+      { name: '文理学部', sys: '文', tuition: 1200000 }
+    ]},
+    { uni: '芝浦工業大学', yomi: 'しばうらこうぎょう しばうら 四工大', type: 'private', adm: 280000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '工学部 情報・通信工学課程', sys: '理', tuition: 1538000 },
+      { name: 'システム理工学部', sys: '理', tuition: 1538000 },
+      { name: 'デザイン工学部', sys: '理', tuition: 1538000 },
+      { name: '建築学部', sys: '理', tuition: 1538000 }
+    ]},
+    { uni: '東京都市大学', yomi: 'とうきょうとし としだい 四工大', type: 'private', adm: 250000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '情報工学部 情報科学科', sys: '情', tuition: 1514000 },
+      { name: '理工学部', sys: '理', tuition: 1514000 },
+      { name: '建築都市デザイン学部', sys: '理', tuition: 1514000 },
+      { name: 'メディア情報学部', sys: '情', tuition: 1380000 }
+    ]},
+    { uni: '東京電機大学', yomi: 'とうきょうでんき でんだい 四工大', type: 'private', adm: 250000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '未来科学部 情報メディア学科', sys: '情', tuition: 1485000 },
+      { name: '工学部', sys: '理', tuition: 1485000 },
+      { name: 'システムデザイン工学部', sys: '理', tuition: 1485000 },
+      { name: '理工学部', sys: '理', tuition: 1460000 }
+    ]},
+    { uni: '工学院大学', yomi: 'こうがくいん 四工大', type: 'private', adm: 250000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '情報学部 情報科学科', sys: '情', tuition: 1502000 },
+      { name: '工学部', sys: '理', tuition: 1502000 },
+      { name: '先進工学部', sys: '理', tuition: 1502000 },
+      { name: '建築学部', sys: '理', tuition: 1502000 }
+    ]},
+    { uni: '千葉工業大学', yomi: 'ちばこうぎょう ちばこう', type: 'private', adm: 250000, examIppan: 30000, examKyote: 15000, faculties: [
+      { name: '情報変革科学部 情報工学科', sys: '情', tuition: 1390000 },
+      { name: '工学部', sys: '理', tuition: 1390000 },
+      { name: '創造工学部', sys: '理', tuition: 1390000 },
+      { name: '先進工学部', sys: '理', tuition: 1390000 }
+    ]},
+    { uni: '東海大学', yomi: 'とうかい', type: 'private', adm: 200000, examIppan: 35000, examKyote: 15000, faculties: [
+      { name: '情報理工学部 情報科学科', sys: '情', tuition: 1442000 },
+      { name: '工学部', sys: '理', tuition: 1442000 },
+      { name: '理学部', sys: '理', tuition: 1420000 },
+      { name: '政治経済学部', sys: '文', tuition: 1120000 }
+    ]},
+    { uni: '東京工科大学', yomi: 'とうきょうこうか こうかだい', type: 'private', adm: 250000, examIppan: 30000, examKyote: 15000, faculties: [
+      { name: 'コンピュータサイエンス学部', sys: '情', tuition: 1435000 },
+      { name: '工学部', sys: '理', tuition: 1435000 },
+      { name: 'メディア学部', sys: '情', tuition: 1435000 },
+      { name: '応用生物学部', sys: '農', tuition: 1435000 }
+    ]},
+    { uni: '玉川大学', yomi: 'たまがわ', type: 'private', adm: 250000, examIppan: 35000, examKyote: 15000, faculties: [
+      { name: '工学部 ソフトウェアサイエンス学科', sys: '理', tuition: 1468000 },
+      { name: '農学部', sys: '農', tuition: 1468000 },
+      { name: '文学部', sys: '文', tuition: 1150000 },
+      { name: '経営学部', sys: '文', tuition: 1150000 }
+    ]},
+    { uni: '国士舘大学', yomi: 'こくしかん', type: 'private', adm: 230000, examIppan: 35000, examKyote: 15000, faculties: [
+      { name: '理工学部 理工学科', sys: '理', tuition: 1365000 },
+      { name: '政経学部', sys: '文', tuition: 1080000 },
+      { name: '法学部', sys: '文', tuition: 1080000 },
+      { name: '文学部', sys: '文', tuition: 1080000 }
+    ]},
+    { uni: '成蹊大学', yomi: 'せいけい', type: 'private', adm: 200000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '理工学部', sys: '理', tuition: 1560000 },
+      { name: '経済学部', sys: '文', tuition: 1150000 },
+      { name: '法学部', sys: '文', tuition: 1150000 },
+      { name: '文学部', sys: '文', tuition: 1150000 },
+      { name: '経営学部', sys: '文', tuition: 1150000 }
+    ]},
+    { uni: '明治学院大学', yomi: 'めいじがくいん めいがく', type: 'private', adm: 200000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '情報数理学部', sys: '情', tuition: 1450000 },
+      { name: '経済学部', sys: '文', tuition: 1140000 },
+      { name: '法学部', sys: '文', tuition: 1140000 },
+      { name: '文学部', sys: '文', tuition: 1140000 },
+      { name: '社会学部', sys: '文', tuition: 1140000 }
+    ]},
+    { uni: '神奈川大学', yomi: 'かながわ じんだい', type: 'private', adm: 200000, examIppan: 35000, examKyote: 15000, faculties: [
+      { name: '工学部', sys: '理', tuition: 1420000 },
+      { name: '情報学部', sys: '情', tuition: 1420000 },
+      { name: '理学部', sys: '理', tuition: 1420000 },
+      { name: '法学部', sys: '文', tuition: 1090000 },
+      { name: '経済学部', sys: '文', tuition: 1090000 }
+    ]},
+    { uni: '同志社大学', yomi: 'どうししゃ かんかんどうりつ', type: 'private', adm: 200000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '理工学部', sys: '理', tuition: 1560000 },
+      { name: '生命医科学部', sys: '理', tuition: 1580000 },
+      { name: '法学部', sys: '文', tuition: 1080000 },
+      { name: '経済学部', sys: '文', tuition: 1080000 },
+      { name: '商学部', sys: '文', tuition: 1080000 },
+      { name: '文学部', sys: '文', tuition: 1080000 }
+    ]},
+    { uni: '立命館大学', yomi: 'りつめいかん かんかんどうりつ', type: 'private', adm: 200000, examIppan: 35000, examKyote: 18000, faculties: [
+      { name: '理工学部', sys: '理', tuition: 1560000 },
+      { name: '情報理工学部', sys: '情', tuition: 1560000 },
+      { name: '法学部', sys: '文', tuition: 1090000 },
+      { name: '経済学部', sys: '文', tuition: 1090000 },
+      { name: '経営学部', sys: '文', tuition: 1090000 },
+      { name: '文学部', sys: '文', tuition: 1090000 }
+    ]},
+    { uni: '東京大学', yomi: 'とうきょう とうだい 国立', type: 'public', adm: 282000, examIppan: 17000, examKyote: 0, faculties: [
+      { name: '理科一類', sys: '理', tuition: 535800 },
+      { name: '理科二類', sys: '理', tuition: 535800 },
+      { name: '文科一類', sys: '文', tuition: 535800 },
+      { name: '文科二類', sys: '文', tuition: 535800 }
+    ]},
+    { uni: '東京科学大学', yomi: 'とうきょうかがく とうこうだい 国立', type: 'public', adm: 282000, examIppan: 17000, examKyote: 0, faculties: [
+      { name: '工学院', sys: '理', tuition: 635400 },
+      { name: '情報理工学院', sys: '情', tuition: 635400 },
+      { name: '理学院', sys: '理', tuition: 635400 },
+      { name: '物質理工学院', sys: '理', tuition: 635400 }
+    ]},
+    { uni: '横浜国立大学', yomi: 'よこはまこくりつ よここく 国立', type: 'public', adm: 282000, examIppan: 17000, examKyote: 0, faculties: [
+      { name: '理工学部', sys: '理', tuition: 535800 },
+      { name: '経済学部', sys: '文', tuition: 535800 },
+      { name: '経営学部', sys: '文', tuition: 535800 },
+      { name: '都市科学部', sys: '文', tuition: 535800 }
+    ]},
+    { uni: '千葉大学', yomi: 'ちばだい 国立', type: 'public', adm: 282000, examIppan: 17000, examKyote: 0, faculties: [
+      { name: '工学部', sys: '理', tuition: 642960 },
+      { name: '情報・データサイエンス学部', sys: '情', tuition: 642960 },
+      { name: '理学部', sys: '理', tuition: 642960 },
+      { name: '法政経学部', sys: '文', tuition: 642960 }
+    ]},
+    { uni: '東京都立大学', yomi: 'とうきょうとりつ とりつだい 公立', type: 'public', adm: 282000, examIppan: 17000, examKyote: 0, faculties: [
+      { name: 'システムデザイン学部', sys: '理', tuition: 520800 },
+      { name: '理学部', sys: '理', tuition: 520800 },
+      { name: '経済経営学部', sys: '文', tuition: 520800 },
+      { name: '法学部', sys: '文', tuition: 520800 }
+    ]}
+  ];
+
+  const COMMON_DEPTS = [
+    '理工学部', '工学部', '情報学部', '理学部',
+    '経済学部', '法学部', '商学部', '経営学部', '文学部',
+    '農学部', '薬学部', '看護学部'
+  ];
+
+  function allFees() {
+    const ov = state.feeOverrides || {};
+    const list = FEE_DATA.map(f => {
+      const o = ov[f.uni];
+      if (!o) return f;
+      const adm = Number(o.admissionFee || 0), tui = Number(o.tuitionAndOther || 0);
+      return Object.assign({}, f, { admissionFee: adm, tuitionAndOther: tui, firstYearTotal: adm + tui });
+    });
+    Object.keys(ov).forEach(u => {
+      if (FEE_DATA.some(f => f.uni === u)) return;
+      const o = ov[u];
+      const adm = Number(o.admissionFee || 0), tui = Number(o.tuitionAndOther || 0);
+      list.push({
+        uni: u,
+        dept: o.dept || (state.records.find(r => r.uni === u) || {}).dept || '',
+        admissionFee: adm,
+        tuitionAndOther: tui,
+        firstYearTotal: adm + tui,
+        examFee: '各方式の検定料を参照（ユーザー登録）',
+        deadline: '各大学の募集要項で確認',
+        deferment: '各大学の募集要項で確認',
+        source: 'ユーザー入力'
+      });
+    });
+    return list;
+  }
+
+  function saveFeeOverride(uni, dept, adm, tui) {
+    if (!uni || !(adm > 0 || tui > 0)) return;
+    const base = FEE_DATA.find(f => f.uni === uni);
+    if (base && base.admissionFee === adm && base.tuitionAndOther === tui) {
+      if (state.feeOverrides) delete state.feeOverrides[uni];
+      return;
+    }
+    state.feeOverrides = state.feeOverrides || {};
+    state.feeOverrides[uni] = { dept, admissionFee: adm, tuitionAndOther: tui };
+  }
+
+  function sgAllRecs() {
+    return state.records.concat(INITIAL_RECORDS);
+  }
+
+  function findCatalogUni(uniName) {
+    const q = String(uniName || '').trim();
+    if (!q) return null;
+    return UNI_CATALOG.find(c => c.uni === q) || null;
+  }
+
+  function isPublicUni(uniName) {
+    const cat = findCatalogUni(uniName);
+    if (cat) return cat.type === 'public';
+    return /(国立|公立|県立|市立|府立|都立|東京大学|京都大学|大阪大学|東北大学|名古屋大学|九州大学|北海道大学|筑波大学|一橋大学|東京科学|横浜国立|千葉大学|埼玉大学|お茶の水|電気通信|東京農工|東京海洋|東京学芸)/.test(uniName || '');
+  }
+
+  function inferAmounts(uniName, deptText, catMode) {
+    const uni = String(uniName || '').trim();
+    const dept = String(deptText || '').trim();
+    const catUni = findCatalogUni(uni);
+    const feeData = allFees().find(f => f.uni === uni);
+    const pub = isPublicUni(uni);
+
+    let adm = pub ? 282000 : 250000;
+    let tui = 0;
+    let examFee = catMode === '共テ利用' ? (pub ? 0 : 18000) : (pub ? 17000 : 35000);
+    let sourceLabel = '';
+
+    if (feeData) {
+      adm = feeData.admissionFee;
+      tui = feeData.tuitionAndOther;
+      const baseFee = FEE_DATA.find(f => f.uni === uni);
+      if (baseFee) {
+        const m = String(baseFee.examFee).match(catMode === '一般' ? /一般\s*([\d,]+)円/ : /共テ利用\s*([\d,]+)円/);
+        if (m) examFee = Number(m[1].replace(/,/g, ''));
+      }
+      sourceLabel = `${uni}の登録データ`;
+    }
+
+    if (catUni) {
+      adm = catUni.adm;
+      examFee = catMode === '共テ利用' ? catUni.examKyote : catUni.examIppan;
+      if (dept) {
+        const fac = catUni.faculties.find(x => dept === x.name || dept.includes(x.name.replace(/学部.*/, '学部')) || x.name.includes(dept));
+        if (fac) {
+          tui = fac.tuition;
+          sourceLabel = `${uni} ${fac.name}`;
+        }
+      }
+      if (!tui && catUni.faculties.length && !dept) {
+        tui = catUni.faculties[0].tuition;
+        sourceLabel = `${uni}（標準）`;
+      }
+    }
+
+    if (!tui && (dept || uni)) {
+      if (pub) {
+        tui = 535800;
+        sourceLabel = sourceLabel || '国公立標準目安';
+      } else if (/(医学|歯学)/.test(dept)) {
+        adm = catUni ? catUni.adm : 1000000;
+        tui = 3500000;
+        if (catMode === '一般') examFee = 60000;
+        sourceLabel = '医歯系目安';
+      } else if (/薬学/.test(dept)) {
+        adm = catUni ? catUni.adm : 280000;
+        tui = 2050000;
+        sourceLabel = '薬学系目安';
+      } else if (/(看護|保健|医療|リハビリ)/.test(dept)) {
+        tui = 1620000;
+        sourceLabel = '医療・看護系目安';
+      } else if (/(芸術|美術|音楽|デザイン|映像)/.test(dept)) {
+        tui = 1750000;
+        sourceLabel = '芸術系目安';
+      } else if (/(理工|工学|情報|データ|サイエンス|コンピュータ|理学|建築|システム|ロボット|数理)/.test(dept)) {
+        tui = 1520000;
+        sourceLabel = '理工・情報系目安';
+      } else if (/(農学|生命|生物|バイオ|獣医|海洋|環境)/.test(dept)) {
+        tui = 1450000;
+        sourceLabel = '農・生命系目安';
+      } else if (dept) {
+        tui = 1150000;
+        sourceLabel = '文系学部目安';
+      }
+    }
+
+    return { adm, tui, examFee, pub, sourceLabel };
+  }
+
+  function knownUniList() {
+    const names = new Map();
+    allFees().forEach(f => names.set(f.uni, { uni: f.uni, dept: f.dept, yomi: '' }));
+    sgAllRecs().forEach(r => {
+      if (r.uni && !names.has(r.uni)) names.set(r.uni, { uni: r.uni, dept: r.dept, yomi: '' });
+    });
+    UNI_CATALOG.forEach(c => {
+      const prev = names.get(c.uni);
+      names.set(c.uni, {
+        uni: c.uni,
+        dept: (prev && prev.dept) || (c.faculties[0] ? c.faculties[0].name : ''),
+        yomi: c.yomi || ''
+      });
+    });
+    return Array.from(names.values());
+  }
+
+  function deptsOf(uni) {
+    const set = [];
+    const fee = allFees().find(f => f.uni === uni);
+    if (fee && fee.dept) set.push(fee.dept);
+    sgAllRecs().filter(r => r.uni === uni && r.dept).forEach(r => { if (!set.includes(r.dept)) set.push(r.dept); });
+    const cat = findCatalogUni(uni);
+    if (cat) cat.faculties.forEach(x => { if (!set.includes(x.name)) set.push(x.name); });
+    return set;
+  }
+
+  function methodTemplates(uni, dept) {
+    const all = sgAllRecs().filter(r => r.uni === uni);
+    const byDept = dept ? all.filter(r => r.dept === dept) : all;
+    const src = byDept.length ? byDept : all;
+    const seen = new Set();
+    const out = [];
+    src.forEach(r => {
+      const k = r.cat + '|' + r.label;
+      if (!seen.has(k)) { seen.add(k); out.push(r); }
+    });
+    return out;
+  }
+
+  function defaultExamFee(uni, cat) {
+    const f = FEE_DATA.find(x => x.uni === uni);
+    const m = f ? String(f.examFee).match(cat === '一般' ? /一般\s*([\d,]+)円/ : /共テ利用\s*([\d,]+)円/) : null;
+    if (m) return Number(m[1].replace(/,/g, ''));
+    const c = findCatalogUni(uni);
+    if (c) return cat === '一般' ? c.examIppan : c.examKyote;
+    return isPublicUni(uni) ? (cat === '一般' ? 17000 : 0) : (cat === '一般' ? 35000 : 18000);
+  }
+
+  const SG_GENERIC = [
+    { cat: '一般', label: '前期選抜' },
+    { cat: '一般', label: '後期選抜' },
+    { cat: '一般', label: '全学部統一' },
+    { cat: '共テ利用', label: '共テ利用 前期' },
+    { cat: '共テ利用', label: '共テ利用 後期' }
+  ];
+
+  function initRecSuggest(isEdit) {
+    const form = document.getElementById('recForm');
+    if (!form) return;
+    const f = n => form.elements[n];
+    const chipsUni = document.getElementById('sgUni');
+    const chipsDept = document.getElementById('sgDept');
+    const chipsMethod = document.getElementById('sgMethod');
+    const totalEl = document.getElementById('sgTotal');
+    const autoBadge = document.getElementById('sgAutoBadge');
+    const autoMsg = document.getElementById('sgAutoMsg');
+    const money = n => '¥' + Number(n || 0).toLocaleString();
+    let lastUni = isEdit ? f('uni').value.trim() : '';
+    let lastCat = f('cat').value;
+    let activeKey = '';
+    const manual = { fee: isEdit, adm: isEdit, tui: isEdit, dates: isEdit };
+
+    function updTotal() {
+      const sum = Number(f('admissionFee').value || 0) + Number(f('tuitionAndOther').value || 0);
+      totalEl.textContent = sum > 0 ? `初年度納入金の合計 ${money(sum)}` : '';
+    }
+
+    function showAutoNotice(msg) {
+      if (!autoBadge || !autoMsg) return;
+      if (msg) {
+        autoMsg.textContent = `✨ 自動入力：${msg}`;
+        autoBadge.classList.add('show');
+      } else {
+        autoBadge.classList.remove('show');
+      }
+    }
+
+    function renderUniChips() {
+      const q = f('uni').value.trim();
+      const ql = q.toLowerCase();
+      const list = knownUniList();
+      if (q && list.some(x => x.uni === q)) { chipsUni.innerHTML = ''; return; }
+      const hits = (q
+        ? list.filter(x => x.uni.toLowerCase().includes(ql) || (x.yomi && x.yomi.toLowerCase().includes(ql)))
+        : list
+      ).slice(0, 12);
+      chipsUni.innerHTML = hits.map(x => `<button type="button" class="sg-chip" data-sg-uni="${esc(x.uni)}">${esc(x.uni)}</button>`).join('');
+    }
+
+    function renderDeptChips() {
+      const uni = f('uni').value.trim();
+      const q = f('dept').value.trim();
+      const uniDepts = deptsOf(uni);
+      const pool = uniDepts.length ? uniDepts : COMMON_DEPTS;
+      const exact = pool.includes(q);
+      const hits = exact ? uniDepts : pool.filter(d => !q || d.includes(q)).slice(0, 10);
+      chipsDept.innerHTML = hits.length
+        ? hits.map(d => `<button type="button" class="sg-chip ${d === q ? 'active' : ''}" data-sg-dept="${esc(d)}">${esc(d)}</button>`).join('')
+        : '';
+    }
+
+    function renderMethodChips() {
+      const uni = f('uni').value.trim();
+      const tpls = methodTemplates(uni, f('dept').value.trim());
+      const items = tpls.length
+        ? tpls.map((t, i) => ({ key: t.cat + '|' + t.label, text: `${t.cat === '一般' ? '一般' : '共テ'} ${t.label}`, idx: i, gen: false }))
+        : SG_GENERIC.map((t, i) => ({ key: t.cat + '|' + t.label, text: `${t.cat === '一般' ? '一般' : '共テ'} ${t.label}`, idx: i, gen: true }));
+      chipsMethod.innerHTML = `<div class="sg-cap">${tpls.length ? 'この大学の入試方式（タップで日程・金額を自動入力）' : '方式の候補（タップで入力）'}</div>`
+        + items.map(it => `<button type="button" class="sg-chip ${it.key === activeKey ? 'active' : ''}" data-sg-method="${it.idx}" data-sg-gen="${it.gen ? 1 : 0}">${esc(it.text)}</button>`).join('');
+    }
+
+    function autoFillFromInputs(force) {
+      const uni = f('uni').value.trim();
+      const dept = f('dept').value.trim();
+      if (!uni && !dept) return;
+      const inf = inferAmounts(uni, dept, f('cat').value);
+      let changed = false;
+      if ((force || !manual.adm) && inf.adm > 0) {
+        f('admissionFee').value = inf.adm;
+        changed = true;
+      }
+      if ((force || !manual.tui) && inf.tui > 0) {
+        f('tuitionAndOther').value = inf.tui;
+        changed = true;
+      }
+      if (force || !manual.fee) {
+        f('fee').value = inf.examFee;
+        changed = true;
+      }
+      if ((force || !manual.dates) && !isEdit) {
+        if (inf.pub && f('cat').value === '一般') {
+          f('appStart').value = '2027-01-25';
+          f('appEnd').value = '2027-02-03';
+          f('examDate').value = '2027-02-25';
+          f('resDate').value = '2027-03-08';
+          f('procEnd').value = '2027-03-15';
+          if (f('label').value === '前期選抜') f('label').value = '前期日程';
+        } else if (f('cat').value === '共テ利用') {
+          f('appStart').value = '2027-01-05';
+          f('appEnd').value = '2027-01-15';
+          f('examDate').value = state.kyoteMain.date;
+          f('resDate').value = '2027-02-14';
+          f('procEnd').value = '2027-02-21';
+        } else {
+          f('appStart').value = '2027-01-05';
+          f('appEnd').value = '2027-01-22';
+          f('examDate').value = '2027-02-05';
+          f('resDate').value = '2027-02-14';
+          f('procEnd').value = '2027-02-21';
+        }
+      }
+      updTotal();
+      if (changed && inf.sourceLabel) {
+        showAutoNotice(`${inf.sourceLabel}（金額・日程）`);
+      }
+    }
+
+    function applyTemplate(t, gen) {
+      const uni = f('uni').value.trim();
+      f('cat').value = t.cat;
+      lastCat = t.cat;
+      f('label').value = t.label;
+      activeKey = t.cat + '|' + t.label;
+      if (gen) {
+        manual.fee = false;
+        manual.dates = false;
+        autoFillFromInputs(false);
+      } else {
+        f('judge').value = t.judge || 'B';
+        f('fee').value = Number(t.fee || 0);
+        f('appStart').value = t.appStart || '';
+        f('appEnd').value = t.appEnd || '';
+        f('examDate').value = t.examDate || '';
+        f('resDate').value = t.resDate || '';
+        f('procEnd').value = t.procEnd || '';
+        f('note').value = t.note || '';
+        if (t.dept && !f('dept').value.trim()) f('dept').value = t.dept;
+        showAutoNotice(`${uni} ${t.label}`);
+      }
+      renderMethodChips();
+      renderDeptChips();
+    }
+
+    function applyUni(name) {
+      if (name === lastUni) return;
+      const known = knownUniList().find(x => x.uni === name);
+      if (!known) return;
+      lastUni = name;
+      const depts = deptsOf(name);
+      if (!f('dept').value.trim() || !isEdit) {
+        f('dept').value = depts[0] || known.dept || '';
+      }
+      activeKey = '';
+      renderUniChips();
+      renderDeptChips();
+      renderMethodChips();
+      const tpls = methodTemplates(name, f('dept').value.trim());
+      if (!isEdit && tpls.length) {
+        applyTemplate(tpls[0], false);
+        autoFillFromInputs(false);
+        showToast('候補から日程・金額を自動入力しました');
+      } else {
+        autoFillFromInputs(false);
+        showToast('大学・学部から金額を自動入力しました');
+      }
+    }
+
+    f('uni').addEventListener('input', () => {
+      renderUniChips();
+      const v = f('uni').value.trim();
+      if (knownUniList().some(x => x.uni === v)) applyUni(v);
+      else {
+        renderDeptChips();
+        renderMethodChips();
+        if (v.length >= 2) autoFillFromInputs(false);
+      }
+    });
+    f('uni').addEventListener('focus', renderUniChips);
+
+    f('dept').addEventListener('input', () => {
+      renderDeptChips();
+      renderMethodChips();
+      if (f('dept').value.trim().length >= 2) autoFillFromInputs(false);
+    });
+    f('dept').addEventListener('focus', renderDeptChips);
+
+    f('label').addEventListener('input', () => {
+      if (isEdit) return;
+      const uni = f('uni').value.trim();
+      const v = f('label').value.trim();
+      const t = methodTemplates(uni, f('dept').value.trim()).find(x => x.label === v);
+      if (t) applyTemplate(t, false);
+    });
+
+    f('cat').addEventListener('change', () => {
+      manual.fee = false;
+      manual.dates = false;
+      autoFillFromInputs(false);
+      lastCat = f('cat').value;
+    });
+
+    f('fee').addEventListener('input', () => { manual.fee = true; });
+    f('admissionFee').addEventListener('input', () => { manual.adm = true; updTotal(); });
+    f('tuitionAndOther').addEventListener('input', () => { manual.tui = true; updTotal(); });
+    ['appStart', 'appEnd', 'examDate', 'resDate', 'procEnd'].forEach(k => {
+      f(k).addEventListener('input', () => { manual.dates = true; });
+    });
+
+    form.addEventListener('click', e => {
+      if (e.target.closest('#sgReapply')) {
+        manual.fee = manual.adm = manual.tui = manual.dates = false;
+        autoFillFromInputs(true);
+        showToast('大学・学部から金額を再計算しました');
+        return;
+      }
+      const cu = e.target.closest('[data-sg-uni]');
+      if (cu) { f('uni').value = cu.dataset.sgUni; applyUni(cu.dataset.sgUni); return; }
+      const cd = e.target.closest('[data-sg-dept]');
+      if (cd) {
+        f('dept').value = cd.dataset.sgDept;
+        renderDeptChips();
+        renderMethodChips();
+        autoFillFromInputs(false);
+        return;
+      }
+      const cm = e.target.closest('[data-sg-method]');
+      if (cm) {
+        const uni = f('uni').value.trim();
+        const idx = Number(cm.dataset.sgMethod);
+        if (cm.dataset.sgGen === '1') applyTemplate(SG_GENERIC[idx], true);
+        else {
+          const t = methodTemplates(uni, f('dept').value.trim())[idx];
+          if (t) applyTemplate(t, false);
+        }
+      }
+    });
+
+    updTotal();
+    renderUniChips();
+    renderDeptChips();
+    renderMethodChips();
+  }
+
+  const QE_FIELD = { app: 'appEnd', exam: 'examDate', res: 'resDate', proc: 'procEnd' };
+  const QE_LABEL = { app: '出願締切日', exam: '試験日', res: '合格発表日', proc: '入学手続締切日' };
+  const QE_SHORT = { app: '出願締切', exam: '試験', res: '合格発表', proc: '手続締切' };
+
+  function addDaysYMD(ymd, n) {
+    return formatYMD(new Date(parseYMD(ymd).getTime() + n * 86400000));
+  }
+
+  function findQuickTarget(taskId) {
+    if (taskId === 'kyote-main-exam') return { kind: 'kyote' };
+    const i = String(taskId).lastIndexOf(':');
+    if (i < 0) return null;
+    const rec = state.records.find(r => r.id === taskId.slice(0, i));
+    return rec ? { kind: taskId.slice(i + 1), rec } : null;
+  }
+
+  function qeDateField(label, field, value) {
+    return `
+      <div class="fld">
+        <label>${label}</label>
+        <div class="qe-row">
+          <button type="button" class="res-pill" data-qe-shift="-1" data-qe-field="${field}">−1日</button>
+          <input type="date" data-qe="${field}" value="${esc(value || '')}">
+          <button type="button" class="res-pill" data-qe-shift="1" data-qe-field="${field}">＋1日</button>
+        </div>
+      </div>`;
+  }
+
+  function openQuickEdit(taskId) {
+    const t = findQuickTarget(taskId);
+    if (!t) return;
+    let html = '';
+
+    if (t.kind === 'kyote') {
+      html = `
+        <div class="qe-head"><div class="qe-title">大学入学共通テスト</div><div class="qe-sub">本番の日程（共テ利用すべてに共通）</div></div>
+        ${qeDateField('1日目', 'kyoteDate', state.kyoteMain.date)}
+        ${qeDateField('2日目', 'kyoteEnd', state.kyoteMain.endDate)}
+        <div class="qe-hint">変更は自動で保存されます</div>`;
+      openSheet('日程の編集', html, { type: 'quick', taskId });
+      return;
+    }
+
+    const r = t.rec;
+    const kinds = ['app', ...(r.cat === '一般' ? ['exam'] : []), 'res', 'proc'];
+    const chips = kinds.map(k => `
+      <button type="button" class="qe-chip ${k === t.kind ? 'active' : ''}" data-quick-edit="${esc(r.id)}:${k}">
+        <span class="qe-chip-k">${QE_SHORT[k]}</span><span class="qe-chip-d num">${formatJaShort(r[QE_FIELD[k]])}</span>
+      </button>`).join('');
+
+    html = `
+      <div class="qe-head">
+        <div class="qe-title">${esc(r.uni)} — ${esc(r.label)}</div>
+        <div class="qe-sub">${esc(r.dept)}</div>
+      </div>
+      <div class="qe-chips">${chips}</div>
+      ${qeDateField(QE_LABEL[t.kind], QE_FIELD[t.kind], r[QE_FIELD[t.kind]])}
+      ${t.kind === 'app' ? `
+        ${qeDateField('出願開始日', 'appStart', r.appStart)}
+        <div class="fld"><label>検定料（円）</label><input type="number" inputmode="numeric" step="1000" data-qe="fee" value="${Number(r.fee || 0)}"></div>
+      ` : ''}
+      <div class="fld"><label>方式名</label><input type="text" data-qe="label" value="${esc(r.label)}"></div>
+      <div class="fld"><label>メモ</label><input type="text" data-qe="note" placeholder="試験会場・科目配点など" value="${esc(r.note || '')}"></div>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button type="button" class="res-pill" style="flex:1;padding:10px;" data-qe-full="${esc(r.id)}">すべての項目を編集</button>
+        <button type="button" class="res-pill" style="padding:10px;color:var(--bad);border-color:var(--bad);" data-qe-unselect="${esc(r.id)}">予定から外す</button>
+      </div>
+      <div class="qe-hint">変更は自動で保存されます（メニューから元に戻せます）</div>`;
+    openSheet('予定の編集', html, { type: 'quick', taskId });
+  }
+
+  function applyQuickEdit(taskId, field, value) {
+    const t = findQuickTarget(taskId);
+    if (!t) return;
+    let movedTo = null;
+
+    if (t.kind === 'kyote') {
+      if (!value) { showToast('日付を入力してください'); return; }
+      pushUndo();
+      if (field === 'kyoteDate') state.kyoteMain.date = value; else state.kyoteMain.endDate = value;
+      movedTo = state.kyoteMain.date;
+    } else {
+      const r = t.rec;
+      if (field === QE_FIELD[t.kind] && !value) { showToast('日付を入力してください'); return; }
+      if (field === 'label' && !String(value).trim()) { showToast('方式名は空にできません'); return; }
+      pushUndo();
+      if (field === 'label') r.label = String(value).trim();
+      else if (field === 'note') r.note = String(value).trim();
+      else if (field === 'fee') r.fee = Number(value || 0);
+      else r[field] = value;
+      if (field === QE_FIELD[t.kind]) movedTo = value;
+    }
+
+    if (movedTo) {
+      state.calSelectedDay = movedTo;
+      const ym = movedTo.slice(0, 7);
+      if (CAL_MONTHS.includes(ym)) state.calMonth = ym;
+    }
+    saveState();
+    renderAll();
+    showToast('保存しました');
+  }
+
+  function openRecordFormSheet(recId, preset) {
     const isEdit = !!recId;
     const r = isEdit
       ? state.records.find(x => x.id === recId)
-      : {
+      : Object.assign({
           id: 'custom-' + Date.now(),
           uni: '',
           dept: '',
@@ -2550,19 +3740,22 @@
           fee: 35000,
           selected: true,
           note: ''
-        };
+        }, preset || {});
 
+    const feeInfo = allFees().find(x => x.uni === r.uni);
     const html = `
       <form id="recForm">
         <input type="hidden" name="id" value="${esc(r.id)}">
         <input type="hidden" name="isEdit" value="${isEdit ? '1' : '0'}">
         <div class="fld">
           <label>大学名 *</label>
-          <input type="text" name="uni" required placeholder="例：明治大学" value="${esc(r.uni)}">
+          <input type="text" name="uni" required autocomplete="off" placeholder="例：明治大学" value="${esc(r.uni)}">
+          <div class="sg-chips" id="sgUni"></div>
         </div>
         <div class="fld">
           <label>学部・学科</label>
-          <input type="text" name="dept" placeholder="例：理工学部 情報科学科" value="${esc(r.dept)}">
+          <input type="text" name="dept" autocomplete="off" placeholder="例：理工学部 情報科学科" value="${esc(r.dept)}">
+          <div class="sg-chips" id="sgDept"></div>
         </div>
         <div class="fld-grid">
           <div class="fld">
@@ -2586,8 +3779,24 @@
           </div>
           <div class="fld">
             <label>入学検定料（円）</label>
-            <input type="number" name="fee" step="1000" value="${Number(r.fee || 0)}">
+            <input type="number" inputmode="numeric" name="fee" step="1000" value="${Number(r.fee || 0)}">
           </div>
+        </div>
+        <div class="fld" style="margin-top:-4px;"><div class="sg-chips" id="sgMethod"></div></div>
+        <div class="fld-grid">
+          <div class="fld">
+            <label>入学金（円）</label>
+            <input type="number" inputmode="numeric" name="admissionFee" step="1000" value="${feeInfo ? feeInfo.admissionFee : ''}">
+          </div>
+          <div class="fld">
+            <label>授業料・施設費等（円/年）</label>
+            <input type="number" inputmode="numeric" name="tuitionAndOther" step="1000" value="${feeInfo ? feeInfo.tuitionAndOther : ''}">
+          </div>
+        </div>
+        <div class="sg-total" id="sgTotal"></div>
+        <div class="sg-autobadge" id="sgAutoBadge">
+          <span id="sgAutoMsg"></span>
+          <button type="button" id="sgReapply">再計算</button>
         </div>
         <div class="fld-grid">
           <div class="fld">
@@ -2624,6 +3833,7 @@
       </form>
     `;
     openSheet(isEdit ? '入試方式の編集' : '学校・入試方式を追加', html, { type: isEdit ? 'edit' : 'add', recId });
+    initRecSuggest(isEdit);
   }
 
   /* =========================================================
@@ -2703,6 +3913,18 @@
     }
 
     // Open Menu
+    if (e.target.closest('#btnPrintTop') || e.target.closest('#btnPrintSchool')) {
+      openPrintPreview();
+      return;
+    }
+    if (e.target.closest('#btnPrintClose')) {
+      closePrintPreview();
+      return;
+    }
+    if (e.target.closest('#btnPrintExec')) {
+      window.print();
+      return;
+    }
     if (e.target.closest('#btnMenu')) {
       openMenuSheet();
       return;
@@ -2865,7 +4087,8 @@
     const actRow = e.target.closest('[data-act]');
     if (actRow && !actRow.classList.contains('disabled')) {
       const act = actRow.dataset.act;
-      if (act === 'undo') undo();
+      if (act === 'open-print') openPrintPreview();
+      else if (act === 'undo') undo();
       else if (act === 'redo') redo();
       else if (act === 'export-ics') {
         closeSheet();
@@ -2913,6 +4136,10 @@
   });
 
   document.addEventListener('change', e => {
+    if (['printScopeSel', 'chkPrintUnis', 'chkPrintTimeline', 'chkPrintCosts'].includes(e.target.id)) {
+      renderPrintSummary();
+      return;
+    }
     if (e.target.id === 'simUniSelect') {
       pushUndo();
       state.targetUni = e.target.value;
@@ -2943,6 +4170,57 @@
     }
   });
 
+  // Quick edit & calendar add listeners
+  document.addEventListener('click', e => {
+    const qe = e.target.closest('[data-quick-edit]');
+    if (qe) { openQuickEdit(qe.dataset.quickEdit); return; }
+
+    const calAdd = e.target.closest('[data-cal-add]');
+    if (calAdd) {
+      const d = calAdd.dataset.calAdd;
+      openRecordFormSheet(null, {
+        appStart: addDaysYMD(d, -31),
+        appEnd: addDaysYMD(d, -16),
+        examDate: d,
+        resDate: addDaysYMD(d, 9),
+        procEnd: addDaysYMD(d, 16)
+      });
+      return;
+    }
+
+    const shift = e.target.closest('[data-qe-shift]');
+    if (shift && activeSheet && activeSheet.type === 'quick') {
+      const inp = document.querySelector(`#shBody input[data-qe="${shift.dataset.qeField}"]`);
+      if (!inp) return;
+      const base = inp.value || getTodayYMD();
+      inp.value = addDaysYMD(base, Number(shift.dataset.qeShift));
+      applyQuickEdit(activeSheet.taskId, shift.dataset.qeField, inp.value);
+      return;
+    }
+
+    const full = e.target.closest('[data-qe-full]');
+    if (full) { openRecordFormSheet(full.dataset.qeFull); return; }
+
+    const unsel = e.target.closest('[data-qe-unselect]');
+    if (unsel) {
+      const rec = state.records.find(r => r.id === unsel.dataset.qeUnselect);
+      if (rec) {
+        pushUndo();
+        rec.selected = false;
+        saveState();
+        closeSheet();
+        renderAll();
+        showToast('出願予定から外しました（学校タブで戻せます）');
+      }
+    }
+  });
+
+  document.addEventListener('change', e => {
+    const el = e.target.closest ? e.target.closest('[data-qe]') : null;
+    if (!el || !activeSheet || activeSheet.type !== 'quick') return;
+    applyQuickEdit(activeSheet.taskId, el.dataset.qe, el.value);
+  });
+
   // Form submit for Add/Edit record
   document.addEventListener('submit', e => {
     if (e.target.id === 'recForm') {
@@ -2969,6 +4247,7 @@
       if (!obj.uni || !obj.label) return;
 
       pushUndo();
+      saveFeeOverride(obj.uni, obj.dept, Number(fd.get('admissionFee') || 0), Number(fd.get('tuitionAndOther') || 0));
       if (isEdit) {
         const idx = state.records.findIndex(r => r.id === id);
         if (idx >= 0) {
@@ -3015,6 +4294,218 @@
       sheetEl.style.transform = '';
     }
   }, { passive: true });
+
+  
+  /* =========================================================
+     12. PRINT / PDF SUMMARY GENERATOR
+     ========================================================= */
+  function renderPrintSummary() {
+    const area = document.getElementById('printSheetArea');
+    if (!area) return;
+
+    const scope = (document.getElementById('printScopeSel')?.value) || 'selected';
+    const showUnis = document.getElementById('chkPrintUnis')?.checked ?? true;
+    const showTimeline = document.getElementById('chkPrintTimeline')?.checked ?? true;
+    const showCosts = document.getElementById('chkPrintCosts')?.checked ?? true;
+
+    const targetRecs = scope === 'selected'
+      ? state.records.filter(r => r.selected)
+      : state.records;
+
+    const { clashDates } = analyzeSchedule();
+    const selectedRecs = state.records.filter(r => r.selected);
+    const totalExamFee = selectedRecs.reduce((sum, r) => sum + Number(r.fee || 0), 0);
+    const targetFeeObj = allFees().find(f => f.uni === state.targetUni) || allFees()[0];
+    const grandTotal = totalExamFee + targetFeeObj.firstYearTotal;
+
+    const uniCount = new Set(targetRecs.map(r => r.uni)).size;
+    const nowStr = new Date().toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    const yen = n => '¥' + Number(n || 0).toLocaleString();
+    const KIND_CLS = { app: 'k-app', exam: 'k-exam', res: 'k-res', proc: 'k-proc' };
+    const rangeStr = (a, b) => (a ? `${formatJaShort(a)} 〜 ${formatJaShort(b)}` : `〜 ${formatJaShort(b)}`);
+    let secNo = 0;
+
+    let html = `
+      <div class="ps-header">
+        <div>
+          <h2 class="ps-title">2027年度 大学受験プランまとめ</h2>
+          <div class="ps-meta">対象：${scope === 'selected' ? '出願予定（選択中）' : '登録されている全方式'} ／ 第一志望：${esc(state.targetUni)}</div>
+        </div>
+        <div class="ps-meta">出力日：${esc(nowStr)}</div>
+      </div>
+
+      <div class="ps-kpis">
+        <div class="ps-kpi">
+          <div class="ps-kpi-lbl">受験する大学・方式</div>
+          <div class="ps-kpi-val num">${uniCount}大学 / ${targetRecs.length}方式</div>
+        </div>
+        <div class="ps-kpi">
+          <div class="ps-kpi-lbl">検定料の合計（選択中）</div>
+          <div class="ps-kpi-val num">${yen(totalExamFee)}</div>
+        </div>
+        <div class="ps-kpi">
+          <div class="ps-kpi-lbl">初年度納入金（${esc(targetFeeObj.uni)}）</div>
+          <div class="ps-kpi-val num">${yen(targetFeeObj.firstYearTotal)}</div>
+        </div>
+        <div class="ps-kpi">
+          <div class="ps-kpi-lbl">総費用の見込み</div>
+          <div class="ps-kpi-val num">${yen(grandTotal)}</div>
+        </div>
+      </div>
+
+      <div class="ps-legend">
+        <div><span class="ps-badge k-app">出願締切</span> 出願手続きの最終日</div>
+        <div><span class="ps-badge k-exam">試験日</span> 実際に受験する日</div>
+        <div><span class="ps-badge k-res">合格発表</span> 結果がわかる日</div>
+        <div><span class="ps-badge k-proc">手続締切</span> 入学金などを納める期限</div>
+        <div><span class="ps-badge k-ippan">一般</span> 大学独自の試験で判定</div>
+        <div><span class="ps-badge k-kyote">共テ利用</span> 共通テストの得点で判定</div>
+        <div>★ 第一志望　<span class="ps-badge clash">重複</span> 同じ日に複数の試験</div>
+      </div>
+    `;
+
+    /* 1. 日程（時系列・月ごと） */
+    if (showTimeline) {
+      const evs = buildEvents();
+      html += `<div class="ps-sec-title">${++secNo}. いつ何をするか（日程の一覧・選択中の出願予定）</div>`;
+      if (!evs.length) {
+        html += `<div class="ps-meta" style="padding:6px 0;">選択中のスケジュールがありません。</div>`;
+      } else {
+        let curMonth = '';
+        const rows = evs.map(ev => {
+          const done = !!state.doneMap[ev.taskId];
+          const month = String(ev.date).slice(0, 7);
+          let head = '';
+          if (month !== curMonth) {
+            curMonth = month;
+            const [yy, mm] = month.split('-');
+            head = `<tr class="ps-month"><td colspan="4">${yy}年 ${Number(mm)}月</td></tr>`;
+          }
+          const isClash = ev.kind === 'exam' && ev.cat === '一般' && clashDates.has(ev.date);
+          const dateTxt = formatJaShort(ev.date) + (ev.endDate ? `〜${formatJaShort(ev.endDate)}` : '');
+          return `${head}
+            <tr>
+              <td class="ps-chk">${done ? '☑' : '☐'}</td>
+              <td class="ps-date num">${dateTxt}</td>
+              <td class="ps-kind"><span class="ps-badge ${KIND_CLS[ev.kind] || ''}">${esc(ev.kindLabel)}</span></td>
+              <td><strong>${esc(ev.uni)}</strong> ${esc(ev.label)}${isClash ? '<span class="ps-badge clash">重複</span>' : ''} <span class="ps-sub">${esc(ev.dept)}</span></td>
+            </tr>`;
+        }).join('');
+        html += `
+          <table class="ps-tbl">
+            <thead><tr><th>済</th><th>日付</th><th>内容</th><th>大学・方式</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>`;
+      }
+    }
+
+    /* 2. 大学別の詳細 */
+    if (showUnis) {
+      const uniMap = new Map();
+      targetRecs.forEach(r => {
+        if (!uniMap.has(r.uni)) uniMap.set(r.uni, []);
+        uniMap.get(r.uni).push(r);
+      });
+
+      html += `<div class="ps-sec-title">${++secNo}. 大学ごとの詳細（方式別の出願〜手続）</div>`;
+      if (!uniMap.size) {
+        html += `<div class="ps-meta" style="padding:6px 0;">該当する受験方式がありません。</div>`;
+      } else {
+        uniMap.forEach((slots, uniName) => {
+          const feeInfo = allFees().find(f => f.uni === uniName);
+          html += `
+            <div class="ps-uni">
+              <div class="ps-uni-hd">
+                <div>
+                  <span class="ps-uni-name">${state.targetUni === uniName ? '★ ' : ''}${esc(uniName)}</span>
+                  <span class="ps-uni-dept">${esc(slots[0].dept)}</span>
+                </div>
+                ${feeInfo ? `<div class="ps-meta num">初年度納入金 ${yen(feeInfo.firstYearTotal)}（うち入学金 ${yen(feeInfo.admissionFee)}）</div>` : ''}
+              </div>
+              ${slots.map(s => {
+                const isIppan = s.cat === '一般';
+                const isClash = s.selected && isIppan && clashDates.has(s.examDate);
+                return `
+                <div class="ps-slot">
+                  <div class="ps-slot-top">
+                    <span class="ps-badge ${isIppan ? 'k-ippan' : 'k-kyote'}">${esc(s.cat)}</span>
+                    <span class="ps-slot-name">${esc(s.label)}${scope === 'all' && s.selected ? ' ✓' : ''}</span>
+                    ${s.judge ? `<span class="ps-sub">判定：${esc(s.judge)}</span>` : ''}
+                    <span class="ps-slot-fee num">検定料 ${yen(s.fee)}</span>
+                  </div>
+                  <div class="ps-steps">
+                    <div class="ps-step"><div class="ps-step-lbl">① 出願期間</div><div class="ps-step-val num">${rangeStr(s.appStart, s.appEnd)}</div></div>
+                    <div class="ps-step exam"><div class="ps-step-lbl">② 試験日</div><div class="ps-step-val num">${isIppan ? formatJaShort(s.examDate) : '共通テストの得点'}${isClash ? '<span class="ps-badge clash">重複</span>' : ''}</div></div>
+                    <div class="ps-step"><div class="ps-step-lbl">③ 合格発表</div><div class="ps-step-val num">${formatJaShort(s.resDate)}</div></div>
+                    <div class="ps-step"><div class="ps-step-lbl">④ 手続締切</div><div class="ps-step-val num">${formatJaShort(s.procEnd)}</div></div>
+                  </div>
+                  ${s.note ? `<div class="ps-note">備考：${esc(s.note)}</div>` : ''}
+                </div>`;
+              }).join('')}
+            </div>`;
+        });
+      }
+    }
+
+    /* 3. 費用 */
+    if (showCosts) {
+      html += `
+        <div class="ps-sec-title">${++secNo}. お金はいくらかかるか（費用の概算）</div>
+        <div class="ps-cost">
+          <table class="ps-tbl">
+            <thead><tr><th>項目</th><th>内訳・メモ</th><th style="text-align:right;">金額</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>検定料（受験料）</strong></td>
+                <td>選択中 ${selectedRecs.length}方式の合計（併願割引は含まない）</td>
+                <td class="amt num">${yen(totalExamFee)}</td>
+              </tr>
+              <tr>
+                <td><strong>入学金</strong><br><span class="ps-sub">${esc(targetFeeObj.uni)}</span></td>
+                <td>一次手続のときに納入（原則返還不可）</td>
+                <td class="amt num">${yen(targetFeeObj.admissionFee)}</td>
+              </tr>
+              <tr>
+                <td><strong>授業料・施設費など</strong><br><span class="ps-sub">${esc(targetFeeObj.uni)}</span></td>
+                <td>二次手続以降・年間分の概算</td>
+                <td class="amt num">${yen(targetFeeObj.tuitionAndOther)}</td>
+              </tr>
+              <tr class="total">
+                <td>総費用の見込み</td>
+                <td>検定料 ＋ 初年度納入金</td>
+                <td class="amt num">${yen(grandTotal)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    html += `
+      <div class="ps-foot-note">※ 正確な出願締切の時刻・手続期限・学納金は、必ず各大学の公式募集要項で確認してください。</div>
+      <div class="ps-foot-fixed">受験プランナー 2027 ／ ${esc(nowStr)} 出力</div>
+    `;
+
+    area.innerHTML = html;
+  }
+
+  function openPrintPreview() {
+    closeSheet();
+    renderPrintSummary();
+    const ov = document.getElementById('printOverlay');
+    if (ov) {
+      ov.classList.add('open');
+      ov.setAttribute('aria-hidden', 'false');
+    }
+  }
+
+  function closePrintPreview() {
+    const ov = document.getElementById('printOverlay');
+    if (ov) {
+      ov.classList.remove('open');
+      ov.setAttribute('aria-hidden', 'true');
+    }
+  }
 
   // Initialize
   loadState();
